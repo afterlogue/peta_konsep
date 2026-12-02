@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peta Konsep Regulasi Diri Pendidik PNF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#0d2748; --navy2:#17426f; --teal:#0f766e; --teal-s:#d6efec;
+  --p:#be185d; --p-s:#fce7f3; --i:#0f766e; --i-s:#d6efec; --h:#1e3a8a; --h-s:#dbe5fb;
+  --fg:#14262e; --muted:#4d626b; --line:#b6c4ca; --bg:#f3f7f7; --surface:#fff;
+  --warn:#b45309; --warn-s:#fdecd2; --ok:#166534; --ok-s:#dcf3e2;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --r:16px; --gap:clamp(14px,2.4vw,24px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.7;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.3;margin:0}
+p{margin:0 0 .9em}
+a{color:var(--navy2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+
+/* ---------- Header ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + clamp(28px,6vw,56px)) 0 0;position:relative}
+.hero .wrap{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:1fr;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.kicker{display:flex;justify-content:space-between;gap:12px;letter-spacing:.22em;font-size:13px;font-weight:700;color:#7fe0d4;text-transform:uppercase;margin-bottom:14px}
+.kicker span:last-child{letter-spacing:.08em;color:#bcd3e6;font-weight:500}
+.hero h1{font-size:clamp(28px,5.4vw,46px);font-weight:700;margin-bottom:14px}
+.hero p.lead{font-size:clamp(16px,2.3vw,19px);color:#dbe8f3;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:99px;font-size:14.5px;line-height:1.3}
+.chips i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.hero-art{width:100%;max-width:440px;justify-self:center}
+.wave{display:block;width:100%;height:clamp(34px,6vw,64px);margin-top:clamp(18px,3vw,30px)}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0)}
+.nav ul{display:flex;gap:8px;margin:0;padding:10px 0;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--fg);background:#eaf1f1;border-radius:99px;padding:8px 16px;font-size:15px;font-weight:600;min-height:40px;line-height:1.5}
+.nav a:hover{background:var(--teal-s)}
+
+/* ---------- Section ---------- */
+section.blk{padding:clamp(36px,7vw,72px) 0 0}
+.head{margin-bottom:clamp(18px,3vw,28px);max-width:70ch}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.head h2{font-size:clamp(24px,4vw,34px);margin-bottom:10px}
+.head p{color:var(--muted);margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+
+/* ---------- Progress ---------- */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--teal);color:#fff;border-radius:var(--r);padding:14px 18px;margin-bottom:var(--gap)}
+.toolbar .msg{flex:1 1 260px;font-weight:600;line-height:1.45}
+.pill{display:inline-block;background:#fff;color:var(--teal);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;margin-right:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;white-space:nowrap}
+.bar{width:96px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:700;font-size:15px;cursor:pointer;line-height:1.3}
+.btn.solid{background:#fff;color:var(--teal);border-color:#fff}
+.btn:hover{filter:brightness(.96)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- Peta konsep ---------- */
+.mm{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,3vw,28px)}
+.mm-inner{position:relative}
+#links{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#links path{fill:none;stroke:#9fb2ba;stroke-width:2;transition:stroke .2s,stroke-width .2s}
+#links path.on{stroke-width:3.6}
+.branch{position:relative}
+.self{position:relative}
+.node{--col:var(--fg);--soft:#eef2f4;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-radius:12px;
+  border:2px solid var(--col);background:var(--soft);color:var(--fg);font-weight:600;font-size:16px;line-height:1.3;text-align:left;cursor:pointer;
+  transition:transform .15s,box-shadow .15s,background .15s}
+.node[data-g=p]{--col:var(--p);--soft:var(--p-s)} .node[data-g=i]{--col:var(--i);--soft:var(--i-s)} .node[data-g=h]{--col:var(--h);--soft:var(--h-s)}
+.node:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(13,39,72,.16)}
+.node small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.node .dot{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--col);background:#fff;animation:pulse 1.9s infinite}
+.node.seen .dot{background:var(--col);animation:none}
+.node.active{background:var(--col);color:#fff;box-shadow:0 4px 14px rgba(13,39,72,.25)}
+.node.active small{color:#fff;opacity:.9}
+.node.active .dot{background:#fff;border-color:#fff;animation:none}
+.node.root,.node.group{cursor:default;justify-content:center;text-align:center;font-weight:700}
+.node.root{background:var(--navy);border-color:var(--navy);color:#fff}
+.node.group{background:var(--col);color:#fff;font-size:15px}
+.node.root:hover,.node.group:hover{transform:none;box-shadow:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--col) 55%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+
+/* tampilan lebar: peta mendatar */
+@media(min-width:1040px){
+  .mm-inner{width:max-content;max-width:100%;margin:0 auto}
+  .branch{display:flex;align-items:center;gap:clamp(26px,3.2vw,46px)}
+  .children{display:flex;flex-direction:column;gap:16px}
+  .self{flex:none}
+  .depth0 .node{width:160px} .depth1 .node{width:150px} .depth2 .node{width:200px} .depth3 .node{width:176px} .depth4 .node{width:176px}
+}
+/* tampilan sempit: pohon vertikal */
+@media(max-width:1039px){
+  #links{display:none}
+  .children{margin:12px 0 0 12px;padding-left:16px;border-left:3px solid var(--line);display:flex;flex-direction:column;gap:14px}
+  .branch.gp>.children{border-color:var(--p)} .branch.gi>.children{border-color:var(--i)} .branch.gh>.children{border-color:var(--h)}
+  .node{min-height:56px}
+}
+#slot{margin-top:var(--gap)}
+.panel{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--col,var(--line));border-radius:var(--r);padding:clamp(18px,3vw,28px);
+  animation:fade .25s ease;scroll-margin-top:70px}
+@media(max-width:1039px){.panel{margin:12px 0 4px;box-shadow:0 6px 18px rgba(13,39,72,.12)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ico{flex:none;width:52px;height:52px;border-radius:14px;background:var(--soft,#eef2f4);color:var(--col,var(--fg));display:grid;place-items:center}
+.ico svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--col,var(--muted))}
+.panel h3{font-size:clamp(21px,3.2vw,27px)}
+.panel .def{font-size:17.5px;max-width:68ch}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:6px}
+.box{border-radius:12px;padding:14px 16px;background:var(--soft,#eef2f4);line-height:1.6;font-size:16px}
+.box b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--col);margin-bottom:4px}
+.box.warn{background:var(--warn-s)} .box.warn b{color:var(--warn)}
+.box.ok{background:var(--ok-s)} .box.ok b{color:var(--ok)}
+.note{margin-top:12px;font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:15px}
+.rel button{border:1.5px solid var(--col);background:#fff;color:var(--col);border-radius:99px;padding:6px 14px;font-weight:600;cursor:pointer;min-height:40px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pager .btn{color:var(--navy2)}
+.done{background:var(--ok-s);color:var(--ok);border-radius:12px;padding:12px 16px;font-weight:600;margin-top:14px}
+.legend-note{margin-top:var(--gap);border:2px dashed var(--teal);background:#e7f4f2;border-radius:var(--r);padding:16px 20px;color:#0b5a54;font-size:16px}
+
+/* ---------- Dasbor ---------- */
+.two{display:grid;gap:var(--gap);grid-template-columns:1fr}
+@media(min-width:900px){.two{grid-template-columns:1.1fr .9fr;align-items:start}}
+.dash{background:var(--navy);border-radius:var(--r);padding:clamp(10px,2vw,18px)}
+.dash svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer}
+.hot circle.b{transition:r .15s}
+.hot:hover circle.b,.hot.on circle.b{r:22}
+.hot.on .ring{opacity:1}
+.ring{opacity:0;fill:none;stroke:#fff;stroke-width:3}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.leg button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}
+.leg button.on{border-color:var(--navy2);background:#eaf1fa}
+.leg .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy2);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.leg b{display:block;line-height:1.35}
+.leg span.s{font-size:15px;color:var(--muted);line-height:1.5}
+#dashCap{margin-top:14px;background:#eaf1fa;border-radius:12px;padding:14px 16px;font-size:16.5px}
+
+/* jodohkan */
+.match{margin-top:var(--gap)}
+.match h3{font-size:20px;margin-bottom:6px}
+.mgrid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:700px){.mgrid{grid-template-columns:1fr 1fr}}
+.mcol{display:grid;gap:10px}
+.mcol h4{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mb{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.mb.sel{border-color:var(--navy2);background:#eaf1fa}
+.mb.ok{border-color:var(--ok);background:var(--ok-s);cursor:default}
+.mb.bad{border-color:#b91c1c;background:#fde8e8;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#mfb{min-height:28px;margin-top:12px;font-weight:600}
+
+/* ---------- Siklus ---------- */
+.cycle{display:grid;gap:var(--gap);grid-template-columns:1fr}
+@media(min-width:900px){.cycle{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--i);border-radius:var(--r);padding:22px}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--i);color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:2px}
+.step .when{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.step .ex{background:var(--i-s);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:10px}
+.step .btn{margin-top:14px;color:var(--i);min-height:42px}
+.loop{display:flex;gap:12px;align-items:center;margin-top:var(--gap);background:var(--i-s);border-radius:var(--r);padding:14px 18px;color:#0b5a54;font-weight:600}
+.loop svg{flex:none;width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Mitos ---------- */
+.myth{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.mc .m{background:var(--warn-s);padding:18px 20px;flex:1}
+.mc .m b,.mc .f b{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.mc .m b{color:var(--warn)} .mc .f b{color:var(--ok)}
+.mc .f{background:var(--ok-s);padding:18px 20px}
+.mc button{margin:12px 16px;min-height:44px;border:2px solid var(--navy2);color:var(--navy2);background:#fff;border-radius:99px;font-weight:700;cursor:pointer}
+.mc .f[hidden]{display:none}
+
+/* ---------- Langkah ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tabs button{flex:none;min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.tp .say{background:#eaf1fa;border-left:6px solid var(--navy2);border-radius:12px;padding:14px 18px;font-size:18px;font-style:italic;margin:12px 0}
+.tp h3{font-size:22px;margin-bottom:6px}
+
+/* ---------- Kasus ---------- */
+.cases{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:var(--gap)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.case .lvl{display:inline-block;background:var(--h-s);color:var(--h);font-weight:700;font-size:13px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.case h3{font-size:20px;margin-bottom:10px}
+.case dl{margin:0;display:grid;gap:10px}
+.case dt{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.case dd{margin:2px 0 0;font-size:16px;line-height:1.6}
+.berg{max-width:520px;margin:0 auto}
+
+/* ---------- Rujukan ---------- */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0}
+summary{cursor:pointer;font-weight:700;padding:16px 20px;min-height:52px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+details[open] summary::after{content:"–"}
+details .in{padding:0 20px 14px}
+.refs{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.refs li{padding-left:1.4em;text-indent:-1.4em;font-size:15.5px;line-height:1.65;word-break:break-word}
+.verif{font-size:13px;font-weight:700;color:var(--ok);background:var(--ok-s);border-radius:99px;padding:1px 9px;margin-left:6px;white-space:nowrap;text-indent:0;display:inline-block}
+.media{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.media a{display:block;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--fg);min-height:88px}
+.media a:hover{border-color:var(--navy2)}
+.media b{display:block;color:var(--navy2);margin-bottom:4px}
+.media span{font-size:14.5px;color:var(--muted);line-height:1.5}
+footer{margin-top:clamp(40px,7vw,72px);background:var(--navy);color:#c8d9e8;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.nav,.toolbar{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#peta">Lompat ke peta konsep</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><span>Peta Konsep</span><span>Hal. 6</span></div>
+      <h1>Regulasi Diri Pendidik PNF</h1>
+      <p class="lead">Di halaman ini Anda melihat gambaran besar materi. Klik atau ketuk setiap kotak bertitik untuk membaca penjelasan, contoh di kelas kesetaraan, dan hal yang bisa langsung dicoba.</p>
+      <ul class="chips" aria-label="Legenda warna">
+        <li><i style="background:#f9a8d4"></i>Pondasi (Baumeister)</li>
+        <li><i style="background:#5eead4"></i>Implementasi (Zimmerman)</li>
+        <li><i style="background:#93b4f5"></i>Hubungan untuk Belajar</li>
+        <li>±10 menit</li>
+      </ul>
+    </div>
+    <svg class="hero-art" viewBox="0 0 440 240" role="img" aria-label="Ilustrasi pendidik yang tenang di tengah murid dewasa yang beragam usia dan pekerjaan">
+      <defs><radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#5eead4" stop-opacity=".55"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="220" cy="110" r="104" fill="url(#glow)"/>
+      <circle cx="220" cy="110" r="78" fill="none" stroke="#7fe0d4" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="220" cy="110" r="100" fill="none" stroke="#7fe0d4" stroke-opacity=".28" stroke-width="2"/>
+      <rect x="10" y="206" width="420" height="6" rx="3" fill="#ffffff" fill-opacity=".18"/>
+      <!-- murid -->
+      <g><circle cx="62" cy="150" r="17" fill="#fcd34d"/><rect x="42" y="170" width="40" height="38" rx="14" fill="#f59e0b"/></g>
+      <g><circle cx="118" cy="158" r="15" fill="#fbcfe8"/><rect x="100" y="176" width="36" height="32" rx="13" fill="#be185d"/></g>
+      <g><circle cx="322" cy="158" r="15" fill="#c4b5fd"/><rect x="304" y="176" width="36" height="32" rx="13" fill="#6d28d9"/></g>
+      <g><circle cx="378" cy="148" r="17" fill="#fdba74"/><rect x="358" y="168" width="40" height="40" rx="14" fill="#1e3a8a"/></g>
+      <g><circle cx="190" cy="168" r="12" fill="#bbf7d0"/><rect x="176" y="182" width="28" height="26" rx="11" fill="#15803d"/></g>
+      <g><circle cx="250" cy="168" r="12" fill="#fde68a"/><rect x="236" y="182" width="28" height="26" rx="11" fill="#0e7490"/></g>
+      <!-- pendidik -->
+      <g><circle cx="220" cy="92" r="22" fill="#ffe4c4"/><path d="M198 88a22 22 0 0 1 44 0c-8-9-34-9-44 0z" fill="#14262e"/>
+      <rect x="194" y="116" width="52" height="64" rx="20" fill="#0f766e"/><path d="M210 140q10 8 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 10 360 8 540 26s360 28 540 6 270-22 360-4V64H0z" fill="#8ddbd2"/><path d="M0 52C200 28 380 26 560 40s360 16 520 0 250-14 360-4V64H0z" fill="#f3f7f7"/></svg>
+</header>
+
+<nav class="nav" aria-label="Navigasi bagian halaman"><div class="wrap"><ul>
+  <li><a href="#peta">Peta konsep</a></li><li><a href="#dasbor">Dasbor kendaraan</a></li><li><a href="#siklus">Siklus SRL</a></li>
+  <li><a href="#mitos">Mitos &amp; fakta</a></li><li><a href="#langkah">5 langkah</a></li><li><a href="#kasus">Contoh kasus</a></li><li><a href="#rujukan">Rujukan</a></li>
+</ul></div></nav>
+
+<main>
+<!-- ================= PETA ================= -->
+<section class="blk" id="peta"><div class="wrap">
+  <div class="head"><div class="eyebrow">1 · Peta konsep</div><h2>Tiga cabang, sebelas konsep</h2>
+  <p>Mulai dari Regulasi Diri di cabang Pondasi, lalu telusuri Self-Regulated Learning dan Hubungan untuk Belajar. Titik kotak terisi penuh setelah konsep dibuka.</p></div>
+
+  <div class="toolbar"><div class="msg"><span class="pill">KLIK</span><span id="hint">Ketuk kotak bertitik (●) untuk membaca penjelasannya.</span></div>
+    <div class="prog" aria-live="polite"><span id="pt">0 dari 11 dibuka</span><span class="bar"><i id="pb"></i></span></div>
+    <button class="btn solid" id="tour" type="button">Mulai jelajah berurutan</button></div>
+
+  <div class="mm"><div class="mm-inner" id="mmInner"><svg id="links" aria-hidden="true"></svg><div id="tree" role="group" aria-label="Peta konsep regulasi diri"></div></div></div>
+  <div id="slot" aria-live="polite"></div>
+
+  <div class="legend-note">Peta ini membedakan regulasi diri tutor/pamong saat merespons situasi dengan pengaturan pembelajaran oleh tutor/pamong dan SRL murid dalam mengarahkan proses belajarnya. Walau berkaitan, ketiganya bukan proses yang sama.</div>
+</div></section>
+
+<!-- ================= DASBOR ================= -->
+<section class="blk" id="dasbor"><div class="wrap">
+  <div class="head"><div class="eyebrow">2 · Lihat lewat gambar</div><h2>Analogi dasbor kendaraan</h2>
+  <p>Bayangkan Anda mengemudi. Empat komponen regulasi diri punya padanan di dasbor. Ketuk angka pada gambar atau pada daftar.</p></div>
+  <div class="two">
+    <div>
+      <div class="dash">
+        <svg viewBox="0 0 640 380" role="img" aria-label="Gambar dasbor kendaraan dengan empat bagian bernomor: peta tujuan, bahan bakar, spion dan speedometer, serta baterai">
+          <rect x="6" y="6" width="628" height="368" rx="26" fill="#10345c"/>
+          <path d="M20 120C140 60 500 60 620 120V140C500 90 140 90 20 140z" fill="#17426f"/>
+          <!-- spion -->
+          <rect x="270" y="26" width="100" height="34" rx="12" fill="#cfe3ea"/><path d="M282 52l22-18M318 52l22-18" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+          <!-- GPS -->
+          <rect x="34" y="150" width="190" height="130" rx="16" fill="#0b2a49" stroke="#5eead4" stroke-width="3"/>
+          <path d="M50 250c30-30 40 10 70-20s50 10 90-26" stroke="#2a6a86" stroke-width="5" fill="none"/><path d="M60 170c20 30 60 20 80 50" stroke="#2a6a86" stroke-width="4" fill="none"/>
+          <path d="M156 178a16 16 0 0 1 32 0c0 14-16 30-16 30s-16-16-16-30z" fill="#f43f5e"/><circle cx="172" cy="178" r="6" fill="#fff"/>
+          <path d="M70 236l10-26 10 26-10-6z" fill="#fcd34d"/>
+          <!-- speedometer -->
+          <circle cx="320" cy="215" r="92" fill="#0b2a49" stroke="#bcd3e6" stroke-width="4"/>
+          <path d="M246 255A80 80 0 0 1 394 255" fill="none" stroke="#2f5d8a" stroke-width="10" stroke-linecap="round"/>
+          <path d="M246 255A80 80 0 0 1 300 150" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+          <path d="M320 215l40-46" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="320" cy="215" r="9" fill="#fff"/>
+          <!-- bahan bakar -->
+          <circle cx="510" cy="190" r="62" fill="#0b2a49" stroke="#bcd3e6" stroke-width="4"/>
+          <path d="M464 220A50 50 0 0 1 556 220" fill="none" stroke="#2f5d8a" stroke-width="8" stroke-linecap="round"/>
+          <path d="M510 190l-26-22" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/><circle cx="510" cy="190" r="7" fill="#fff"/>
+          <path d="M494 224h18v18h-18zM512 228h8l4 6v8" stroke="#fcd34d" stroke-width="3" fill="none"/>
+          <!-- baterai/tangki -->
+          <rect x="250" y="320" width="150" height="38" rx="10" fill="#0b2a49" stroke="#bcd3e6" stroke-width="3"/><rect x="402" y="332" width="10" height="14" rx="3" fill="#bcd3e6"/>
+          <rect x="258" y="328" width="34" height="22" rx="5" fill="#fb923c"/><rect x="296" y="328" width="34" height="22" rx="5" fill="#2f5d8a"/><rect x="334" y="328" width="34" height="22" rx="5" fill="#2f5d8a"/>
+          <!-- hotspot -->
+          <g class="hot" data-d="0" tabindex="0" role="button" aria-label="1. Peta tujuan, Standar"><circle class="ring" cx="130" cy="150" r="28"/><circle class="b" cx="130" cy="150" r="18" fill="#be185d"/><text x="130" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">1</text></g>
+          <g class="hot" data-d="1" tabindex="0" role="button" aria-label="2. Bahan bakar, Motivasi"><circle class="ring" cx="510" cy="128" r="28"/><circle class="b" cx="510" cy="128" r="18" fill="#be185d"/><text x="510" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">2</text></g>
+          <g class="hot" data-d="2" tabindex="0" role="button" aria-label="3. Spion dan speedometer, Pemantauan"><circle class="ring" cx="320" cy="142" r="28"/><circle class="b" cx="320" cy="142" r="18" fill="#be185d"/><text x="320" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">3</text></g>
+          <g class="hot" data-d="2" tabindex="-1" aria-hidden="true"><circle class="b" cx="392" cy="43" r="16" fill="#be185d"/><text x="392" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">3</text></g>
+          <g class="hot" data-d="3" tabindex="0" role="button" aria-label="4. Tangki dan baterai, Energi Mental"><circle class="ring" cx="325" cy="300" r="26"/><circle class="b" cx="325" cy="300" r="18" fill="#be185d"/><text x="325" y="307" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">4</text></g>
+        </svg>
+      </div>
+      <div id="dashCap" aria-live="polite">Ketuk salah satu angka untuk melihat padanannya.</div>
+    </div>
+    <ul class="leg" id="dashLeg"></ul>
+  </div>
+
+  <div class="card match">
+    <h3>Coba jodohkan</h3>
+    <p style="color:var(--muted);margin:0">Ketuk satu analogi di kiri, lalu ketuk komponen yang cocok di kanan. Tidak dinilai.</p>
+    <div class="mgrid"><div class="mcol" id="mA"><h4>Analogi dasbor</h4></div><div class="mcol" id="mC"><h4>Komponen regulasi diri</h4></div></div>
+    <div id="mfb" aria-live="polite"></div>
+    <button class="btn" style="color:var(--navy2);margin-top:6px" type="button" id="mreset">Ulangi</button>
+  </div>
+</div></section>
+
+<!-- ================= SIKLUS ================= -->
+<section class="blk" id="siklus"><div class="wrap">
+  <div class="head"><div class="eyebrow">3 · Implementasi</div><h2>Siklus belajar mandiri (Zimmerman)</h2>
+  <p>Tiga tahap yang berulang: sebelum, saat, dan sesudah kelas. Pendidik menjalaninya untuk dirinya sendiri, lalu membimbing murid melakukannya.</p></div>
+  <div class="cycle">
+    <article class="step"><div class="num">1</div><h3>Perencanaan</h3><div class="when">Sebelum kelas</div><p>Menganalisis tugas dan menetapkan target realistis.</p>
+      <div class="ex"><b>Contoh:</b> “Hari ini cukup satu kompetensi, dengan 20 menit pertama untuk kegiatan ringan.”</div><button class="btn open" data-n="pr" type="button">Buka di peta</button></article>
+    <article class="step"><div class="num">2</div><h3>Pemantauan</h3><div class="when">Saat kelas berlangsung</div><p>Mengawasi apakah strategi berjalan dan mengubahnya bila perlu.</p>
+      <div class="ex"><b>Contoh:</b> Murid mulai mengantuk, ceramah diganti diskusi kecil.</div><button class="btn open" data-n="pm2" type="button">Buka di peta</button></article>
+    <article class="step"><div class="num">3</div><h3>Refleksi</h3><div class="when">Sesudah kelas</div><p>Mengevaluasi apa yang berhasil dan apa yang perlu diubah.</p>
+      <div class="ex"><b>Contoh:</b> Catatan singkat: berhasil, kurang berhasil, diubah.</div><button class="btn open" data-n="rf" type="button">Buka di peta</button></article>
+  </div>
+  <div class="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg>Hasil refleksi menjadi bahan perencanaan pertemuan berikutnya, sehingga siklus berulang.</div>
+</div></section>
+
+<!-- ================= MITOS ================= -->
+<section class="blk" id="mitos"><div class="wrap">
+  <div class="head"><div class="eyebrow">4 · Luruskan pemahaman</div><h2>Mitos dan fakta</h2><p>Ketuk tombol untuk melihat faktanya.</p></div>
+  <div class="myth" id="myth"></div>
+</div></section>
+
+<!-- ================= LANGKAH ================= -->
+<section class="blk" id="langkah"><div class="wrap">
+  <div class="head"><div class="eyebrow">5 · Terapkan di kelas</div><h2>Lima langkah merespons situasi menantang</h2><p>Pilih satu langkah untuk membaca penjelasan dan contoh kalimatnya. Contoh hanyalah ilustrasi; sesuaikan dengan gaya bicara Anda.</p></div>
+  <div class="card"><div class="tabs" role="tablist" id="tabs" aria-label="Lima langkah"></div><div class="tp" id="tp" role="tabpanel" aria-live="polite"></div></div>
+</div></section>
+
+<!-- ================= KASUS ================= -->
+<section class="blk" id="kasus"><div class="wrap">
+  <div class="head"><div class="eyebrow">6 · Contoh nyata</div><h2>Di balik perilaku yang tampak</h2>
+  <p>Perilaku murid yang tampak mengganggu sering berakar pada kelelahan, rasa takut, atau beban hidup. Pahami dulu sebelum menanggapi.</p></div>
+  <div class="card berg">
+    <svg viewBox="0 0 420 330" role="img" aria-label="Gambar gunung es: di atas permukaan perilaku yang tampak, di bawah permukaan kebutuhan dan perasaan di baliknya">
+      <rect width="420" height="330" rx="16" fill="#e6f3f6"/>
+      <rect y="120" width="420" height="210" fill="#bfe3ea"/><path d="M0 120q35-10 70 0t70 0 70 0 70 0 70 0 70 0V132H0z" fill="#8ccad6"/>
+      <path d="M150 120l30-68 30 22 36-44 38 90z" fill="#fff" stroke="#c7d9de" stroke-width="2"/>
+      <path d="M110 122h240l-30 90-50 68-50-22-70-40z" fill="#9fd3de" stroke="#7bbac8" stroke-width="2"/>
+      <text x="16" y="34" font-size="17" font-weight="700" fill="#0d2748">Yang tampak</text>
+      <text x="16" y="56" font-size="15" fill="#14262e">diam, menunduk,</text><text x="16" y="76" font-size="15" fill="#14262e">terlambat, mudah kesal</text>
+      <text x="16" y="160" font-size="17" font-weight="700" fill="#0d2748">Di baliknya</text>
+      <text x="124" y="190" font-size="15" fill="#14262e">takut dipermalukan,</text><text x="124" y="210" font-size="15" fill="#14262e">lelah sepulang kerja,</text><text x="124" y="230" font-size="15" fill="#14262e">beban hidup,</text><text x="124" y="250" font-size="15" fill="#14262e">butuh rasa aman</text>
+    </svg>
+  </div>
+  <div class="cases" id="cases"></div>
+</div></section>
+
+<!-- ================= RUJUKAN ================= -->
+<section class="blk" id="rujukan"><div class="wrap">
+  <div class="head"><div class="eyebrow">7 · Untuk pendalaman</div><h2>Rujukan, video, dan gambar</h2>
+  <p>Buka kelompok rujukan yang Anda perlukan. Tautan terbuka di tab baru. Penanda “tautan dicek” berarti sumbernya sudah dibuka dan dicocokkan pada saat revisi; sitasi lain tetap perlu diverifikasi pengkaji.</p></div>
+
+  <h3 style="font-size:19px;margin:0 0 12px">Video dan bacaan pengayaan</h3>
+  <div class="media" style="margin-bottom:var(--gap)">
+    <a href="https://ecampusontario.pressbooks.pub/app/uploads/sites/2971/2023/04/Cycle-of-Self-Regulated-Learning-Video-Transcript.pdf" target="_blank" rel="noopener noreferrer"><b>Video: Cycle of Self-Regulated Learning</b><span>York University &amp; eCampusOntario (bahasa Inggris, CC BY-NC-SA 4.0). Tautan membuka transkrip video; ringkasan: siklus merencanakan, bertindak, dan merefleksi.</span></a>
+    <a href="https://serc.carleton.edu/sage2yc/self_regulated/what.html" target="_blank" rel="noopener noreferrer"><b>Bacaan bergambar: What is Self-Regulated Learning?</b><span>SERC, Carleton College. Contoh kasus murid dewasa dan tiga tahap siklus SRL (bahasa Inggris).</span></a>
+    <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer"><b>Pedoman keterbacaan: WCAG 2.2</b><span>Dasar pengaturan kontras, ukuran huruf, dan aksesibilitas tampilan halaman ini.</span></a>
+  </div>
+
+  <details open><summary>A. Teori regulasi diri dan SRL</summary><div class="in"><ul class="refs">
+    <li>Baumeister, R. F., &amp; Vohs, K. D. (2007). Self-regulation, ego depletion, and motivation. <i>Social and Personality Psychology Compass, 1</i>, 115–128.</li>
+    <li>Baumeister, R. F., Vohs, K. D., &amp; Tice, D. M. (2007). The strength model of self-control. <i>Current Directions in Psychological Science, 16</i>(6), 351–355.</li>
+    <li>Hagger, M. S., Chatzisarantis, N. L. D., Alberts, H., Anggono, C. O., Batailler, C., Birt, A. R., … Zwienenberg, M. (2016). A multilab preregistered replication of the ego-depletion effect. <i>Perspectives on Psychological Science, 11</i>(4), 546–573. <a href="https://doi.org/10.1177/1745691616652873" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/1745691616652873</a><span class="verif">tautan dicek</span></li>
+    <li>Panadero, E. (2017). A review of self-regulated learning: Six models and four directions for research. <i>Frontiers in Psychology, 8</i>, 422.</li>
+    <li>Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. <i>Theory Into Practice, 41</i>(2), 64–70.</li>
+    <li>Zimmerman, B. J., &amp; Moylan, A. R. (2009). Self-regulation: Where metacognition and motivation intersect. Dalam D. J. Hacker, J. Dunlosky, &amp; A. C. Graesser (Eds.), <i>Handbook of metacognition in education</i> (hlm. 299–315). Routledge.</li></ul></div></details>
+  <details><summary>B. Pembelajaran orang dewasa dan pendidikan kesetaraan</summary><div class="in"><ul class="refs">
+    <li>Knowles, M. S., Holton, E. F., III, &amp; Swanson, R. A. (2015). <i>The adult learner</i> (edisi ke-8). Routledge.</li>
+    <li>Merriam, S. B., &amp; Bierema, L. L. (2014). <i>Adult learning: Linking theory and practice</i>. Jossey-Bass.</li>
+    <li>Undang-Undang Republik Indonesia Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional.</li>
+    <li>Direktorat Jenderal Guru dan Tenaga Kependidikan. (2023). Perdirjen GTK No. 2626 Tahun 2023 tentang Panduan Operasional Model Kompetensi Guru.</li></ul></div></details>
+  <details><summary>C. Emosi, kesejahteraan pendidik, dan hubungan belajar</summary><div class="in"><ul class="refs">
+    <li>Jennings, P. A., &amp; Greenberg, M. T. (2009). The prosocial classroom: Teacher social and emotional competence in relation to student and classroom outcomes. <i>Review of Educational Research, 79</i>(1), 491–525.</li>
+    <li>Sutton, R. E., &amp; Wheatley, K. F. (2003). Teachers’ emotions and teaching: A review of the literature and directions for future research. <i>Educational Psychology Review, 15</i>(4), 327–358.</li></ul></div></details>
+  <details><summary>D. Media dan aksesibilitas</summary><div class="in"><ul class="refs">
+    <li>Mayer, R. E. (2021). <i>Multimedia learning</i> (edisi ke-3). Cambridge University Press.</li>
+    <li>World Wide Web Consortium (W3C). (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">https://www.w3.org/TR/WCAG22/</a></li></ul></div></details>
+  <p style="font-size:14.5px;color:var(--muted);margin-top:14px">Gambar pada halaman ini (ilustrasi pendidik dan murid, dasbor kendaraan, gunung es perilaku) dibuat khusus sebagai ilustrasi belajar. Tokoh dan peristiwa bersifat fiktif. Konsep kelelahan mental dipakai sebagai kerangka berpikir reflektif, bukan diagnosis.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Regulasi Diri Pendidik PNF · Peta Konsep</span><span>Hal. 6 · Penulis: Luqmanul Hakim &amp; Sella Dwi Saputri</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+
+/* ---------- ikon ---------- */
+var IC={
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 3 3 3 0 0 0 2 3 3 3 0 0 0 3 4h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 3 3 3 0 0 1-2 3 3 3 0 0 1-3 4h-1V4z"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2-.5-3 0-6 1-8z"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ battery:'<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M7 11v2M10 11v2M13 11v2"/>',
+ lowbat:'<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M7 11v2"/>',
+ loop:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/>',
+ clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',
+ pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>'
+};
+function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'}
+
+/* ---------- data konsep ---------- */
+var G={p:"Pondasi",i:"Implementasi",h:"Hubungan untuk Belajar"};
+var N={
+ rd:{g:"p",label:"Regulasi Diri",sub:"Teori Baumeister",ic:"brain",
+  t:"Kemampuan mengatur pikiran, perasaan, dan tindakan agar sesuai tujuan. Empat komponen saling menopang: Standar, Motivasi, Pemantauan, dan Energi Mental.",
+  s:"Seperti mengemudi: tahu tujuan, menjaga semangat, mengecek jalan, dan memastikan bahan bakar cukup.",
+  ex:"Murid Paket B menyela dengan nada tinggi. Pendidik menarik napas tiga kali dulu, lalu menanggapi dengan tenang.",rel:["st","mo","pm","em"]},
+ st:{g:"p",label:"Standar",ic:"compass",
+  t:"Tujuan atau patokan perilaku yang dipegang pendidik. Tanpa standar yang jelas, kita tidak tahu kapan harus mengoreksi diri.",
+  s:"Peta tujuan (GPS) perjalanan.",ex:"“Saya menyapa murid yang terlambat dengan hangat, bukan menegur di depan kelas.”",
+  weak:"Ragu harus merespons bagaimana; mudah mengikuti emosi sesaat.",try:"Tulis satu kalimat standar pribadi dan tempel di buku absensi.",rel:["mo"]},
+ mo:{g:"p",label:"Motivasi",ic:"flame",
+  t:"Dorongan untuk tetap menjalankan standar saat lelah atau kecewa.",
+  s:"Bahan bakar yang membuat kendaraan tetap melaju.",ex:"Mengingat kembali alasan Anda menjadi pendidik PNF sebelum bereaksi.",
+  weak:"Muncul pikiran “Untuk apa repot-repot menyiapkan materi?”",try:"Simpan satu pesan terima kasih murid untuk dibaca saat lelah.",rel:["st"]},
+ pm:{g:"p",label:"Pemantauan",ic:"eye",
+  t:"Kesadaran terhadap pikiran, emosi, dan tindakan diri ketika sedang berlangsung.",
+  s:"Spion dan speedometer yang memberi tahu kondisi saat ini.",ex:"Menyadari nada suara mulai meninggi, lalu berhenti sejenak dan menurunkannya.",
+  weak:"Baru sadar sudah membentak setelah kejadian berlalu.",try:"Latih “Jeda 3 Napas” sebelum menanggapi hal yang memancing emosi.",rel:["pm2"]},
+ em:{g:"p",label:"Energi Mental",ic:"battery",
+  t:"Tenaga psikologis yang menopang tiga komponen lain. Energi ini dapat menipis setelah interaksi intensif dan banyak mengambil keputusan.",
+  s:"Tangki bahan bakar dan baterai kendaraan.",ex:"Menjadwalkan jeda singkat di antara dua kelompok belajar.",
+  weak:"Cepat lelah, sulit fokus, mudah kesal, keputusan terasa berat.",try:"Jadwalkan jeda 5 menit antarsesi dan tetapkan satu hari tanpa tugas administrasi.",rel:["km"]},
+ km:{g:"p",label:"Kelelahan Mental",ic:"lowbat",
+  t:"Kondisi ketika kapasitas psikologis terkuras setelah interaksi intens dan tuntutan administrasi. Tanda: mudah tersinggung, sulit fokus, kehilangan semangat.",
+  s:"Baterai hampir habis: saatnya berhenti di tempat istirahat.",ex:"Mengajar tiga kelompok berturut-turut tanpa jeda, lalu kehilangan kesabaran di kelompok ketiga.",
+  try:"Jeda terjadwal, tidur cukup, berbagi cerita dengan sejawat, dan menyederhanakan target hari itu.",
+  note:"Catatan ilmiah: konsep ini masih diperdebatkan. Sebuah replikasi multilab (Hagger dkk., 2016) menemukan efek ego depletion yang sangat kecil. Di sini konsep dipakai sebagai kerangka berpikir reflektif, bukan diagnosis. Jika kelelahan berlangsung lama dan mengganggu kehidupan sehari-hari, berbicaralah dengan tenaga profesional.",rel:["em"]},
+ srl:{g:"i",label:"Self-Regulated Learning",sub:"Teori Zimmerman",ic:"loop",
+  t:"Siklus belajar mandiri yang berulang melalui tiga tahap: Perencanaan, Pemantauan, dan Refleksi. Pendidik menjalaninya sendiri, lalu membimbing murid melakukannya.",
+  s:"Rutinitas sebelum, saat, dan sesudah kelas: rencanakan, cek sambil jalan, lalu evaluasi.",
+  ex:"Bu Marinah merencanakan 15 menit awal untuk berbagi cerita, memantau saat murid menguap, lalu mencatat hasilnya untuk pertemuan berikutnya.",rel:["pr","pm2","rf"]},
+ pr:{g:"i",label:"Perencanaan",ic:"clip",
+  t:"Menganalisis tugas dan menetapkan target realistis sebelum pembelajaran dimulai.",
+  s:"Sebelum kelas.",ex:"“Hari ini cukup satu kompetensi, dengan 20 menit pertama untuk kegiatan ringan.”",
+  try:"Siapkan satu rencana cadangan bila murid datang dalam keadaan lelah.",rel:["pm2","rf"]},
+ pm2:{g:"i",label:"Pemantauan",ic:"search",
+  t:"Mengawasi kelancaran strategi secara langsung di lingkungan belajar yang dinamis.",
+  s:"Saat kelas berlangsung.",ex:"Mengganti ceramah dengan diskusi kecil saat melihat murid mengantuk.",
+  try:"Tanyakan pada diri di tengah sesi: “Strategi ini masih berjalan?”",rel:["pm","rf"]},
+ rf:{g:"i",label:"Refleksi",ic:"pencil",
+  t:"Mengevaluasi efektivitas metode seusai kelas, lalu memperbaikinya untuk pertemuan berikutnya.",
+  s:"Sesudah kelas.",ex:"Mencatat hal yang berhasil dan yang perlu disesuaikan.",
+  try:"Tutup tiap sesi dengan tiga baris catatan: berhasil, kurang berhasil, diubah.",rel:["pr"]},
+ rl:{g:"h",label:"Hubungan untuk Belajar",sub:"Relationship to Learn",ic:"heart",
+  t:"Fondasi rasa aman bagi murid untuk berani belajar mandiri, dibangun dari sikap menghargai, mendengarkan, dan memanfaatkan potensi lokal.",
+  s:"Murid berani mencoba dan bertanya ketika merasa dihargai dan didengar.",
+  ex:"Tutor memakai contoh hitungan dari pasar dekat PKBM, sehingga murid yang bekerja di pasar mau bersuara.",
+  try:"Sapa murid dengan nama, hargai pengalaman kerja mereka, dan sepakati aturan belajar bersama.",rel:["srl","rd"]}
+};
+var TREE={root:1,label:"Regulasi Diri Pendidik PNF",kids:[
+ {grp:"p",label:"Pondasi",kids:[{id:"rd",kids:[{id:"st"},{id:"mo"},{id:"pm"},{id:"em",kids:[{id:"km"}]}]}]},
+ {grp:"i",label:"Implementasi",kids:[{id:"srl",kids:[{id:"pr"},{id:"pm2"},{id:"rf"}]}]},
+ {grp:"h",label:"Hubungan",kids:[{id:"rl"}]}]};
+var ORDER=["rd","st","mo","pm","em","km","srl","pr","pm2","rf","rl"];
+var COL={p:"#be185d",i:"#0f766e",h:"#1e3a8a"};
+var wide=function(){return window.matchMedia("(min-width:1040px)").matches};
+
+/* ---------- bangun pohon ---------- */
+var seen={},total=ORDER.length,cur=null,keyN=0,links=[],nodeEls={},parentOf={};
+var treeEl=$("#tree"),slot=$("#slot"),linksSvg=$("#links"),inner=$("#mmInner");
+var panel=el("section","panel");panel.setAttribute("tabindex","-1");
+function build(n,depth,grp,par){
+  n.key=keyN++;var g=n.grp||grp;var b=el("div","branch depth"+depth+(n.grp?" g"+n.grp:""));b.dataset.k=n.key;
+  var self=el("div","self"),d,node;
+  if(n.id){d=N[n.id];node=el("button","node");node.type="button";node.dataset.g=d.g;node.dataset.id=n.id;
+    node.innerHTML='<span class="dot"></span><span>'+d.label+(d.sub?'<small>'+d.sub+'</small>':'')+'</span>';
+    node.addEventListener("click",function(){show(n.id,true)});nodeEls[n.id]=node}
+  else{node=el("div","node "+(n.root?"root":"group"));node.dataset.g=g||"";node.textContent=n.label}
+  self.appendChild(node);b.appendChild(self);n.self=self;n.node=node;
+  if(par!=null){links.push({from:par,to:n,g:g});parentOf[n.key]=par.key}
+  if(n.kids){var c=el("div","children");n.kids.forEach(function(k){c.appendChild(build(k,depth+1,g,n))});b.appendChild(c)}
+  return b;
+}
+treeEl.appendChild(build(TREE,0,null,null));
+
+/* ---------- garis penghubung (tampilan lebar) ---------- */
+var pathByKey={};
+function draw(){
+  linksSvg.innerHTML="";pathByKey={};
+  if(!wide())return;
+  var r0=inner.getBoundingClientRect();
+  linksSvg.setAttribute("width",r0.width);linksSvg.setAttribute("height",r0.height);
+  links.forEach(function(l){
+    var a=l.from.node.getBoundingClientRect(),b=l.to.node.getBoundingClientRect();
+    var x1=a.right-r0.left,y1=a.top+a.height/2-r0.top,x2=b.left-r0.left,y2=b.top+b.height/2-r0.top,mx=(x1+x2)/2;
+    var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d","M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+x2+" "+y2);
+    p.dataset.g=l.g||"";linksSvg.appendChild(p);pathByKey[l.to.key]=p;
+  });
+  hilite();
+}
+function hilite(){
+  Object.keys(pathByKey).forEach(function(k){var p=pathByKey[k];p.setAttribute("class","");p.style.stroke=""});
+  if(!cur)return;
+  var node=findByKey(function(n){return n.id===cur}),k=node&&node.key;
+  while(k!=null&&pathByKey[k]){var p=pathByKey[k];p.setAttribute("class","on");p.style.stroke=COL[p.dataset.g]||"#0d2748";k=parentOf[k]}
+}
+function findByKey(f){var r=null;(function w(n){if(f(n))r=n;(n.kids||[]).forEach(w)})(TREE);return r}
+
+/* ---------- panel ---------- */
+function box(cls,title,txt){return '<div class="box '+cls+'"><b>'+title+'</b>'+txt+'</div>'}
+function show(id,scroll){
+  var d=N[id],i=ORDER.indexOf(id);cur=id;seen[id]=true;
+  Object.keys(nodeEls).forEach(function(k){var e=nodeEls[k];e.classList.toggle("active",k===id);if(seen[k])e.classList.add("seen")});
+  panel.style.setProperty("--col",COL[d.g]);panel.style.setProperty("--soft",{p:"#fce7f3",i:"#d6efec",h:"#dbe5fb"}[d.g]);
+  var h='<div class="top"><div class="ico">'+icon(d.ic)+'</div><div><div class="tag">'+G[d.g]+(d.sub?' · '+d.sub:'')+'</div><h3>'+d.label+'</h3></div></div>';
+  h+='<p class="def">'+d.t+'</p><div class="grid2">';
+  if(d.s)h+=box("","Sederhananya",d.s);
+  if(d.ex)h+=box("","Contoh di kelas kesetaraan",d.ex);
+  if(d.weak)h+=box("warn","Tanda saat melemah",d.weak);
+  if(d.try)h+=box("ok","Coba ini",d.try);
+  h+='</div>';
+  if(d.note)h+='<p class="note">'+d.note+'</p>';
+  if(d.rel&&d.rel.length){h+='<div class="rel"><span>Terkait:</span>';d.rel.forEach(function(r){h+='<button type="button" data-go="'+r+'">'+N[r].label+(N[r].g!==d.g?' ('+G[N[r].g]+')':'')+'</button>'});h+='</div>'}
+  var k=Object.keys(seen).length;
+  if(k===total)h+='<div class="done">Semua konsep sudah Anda buka. Lanjutkan ke analogi dasbor dan siklus SRL di bawah.</div>';
+  h+='<div class="pager"><button class="btn" type="button" data-go="'+(ORDER[i-1]||"")+'"'+(i===0?" disabled":"")+'>← Sebelumnya</button><button class="btn" type="button" data-go="'+(ORDER[i+1]||"")+'"'+(i===total-1?" disabled":"")+'>Berikutnya →</button></div>';
+  panel.innerHTML=h;
+  panel.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){var g=b.dataset.go;if(g)show(g,true)})});
+  place();
+  $("#pt").textContent=k+" dari "+total+" dibuka";$("#pb").style.width=(k/total*100)+"%";
+  $("#hint").textContent="Sedang dibuka: "+d.label+". Ketuk kotak lain atau gunakan tombol Berikutnya.";
+  hilite();
+  if(scroll)panel.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:wide()?"nearest":"start"});
+}
+function place(){
+  if(!cur){panel.remove();return}
+  if(wide())slot.appendChild(panel);else{var n=findByKey(function(n){return n.id===cur});n.self.after(panel)}
+}
+function intro(){panel.remove()}
+$("#tour").addEventListener("click",function(){show("rd",true)});
+
+/* ---------- dasbor ---------- */
+var D=[
+ {n:"1",b:"Peta tujuan (GPS)",c:"Standar",t:"Standar adalah peta arah. Ia membimbing cara kita merespons murid secara konsisten dan tenang."},
+ {n:"2",b:"Bahan bakar",c:"Motivasi",t:"Motivasi adalah bahan bakar yang mendorong pendidik tetap bertindak empati saat energi fisik atau emosi diuji."},
+ {n:"3",b:"Spion dan speedometer",c:"Pemantauan",t:"Spion dan speedometer membantu kita membaca kondisi emosi diri sebelum reaksi refleks yang berlebihan muncul."},
+ {n:"4",b:"Tangki dan baterai",c:"Energi Mental",t:"Energi mental dapat menipis. Mengenali kapan baterai psikologis menipis membantu kita mengambil jeda sebelum kewalahan."}];
+var leg=$("#dashLeg"),hots=document.querySelectorAll(".hot");
+D.forEach(function(d,i){var li=el("li");li.innerHTML='<button type="button" data-d="'+i+'"><span class="n">'+d.n+'</span><span><b>'+d.b+' → '+d.c+'</b><span class="s">'+d.t.split(". ")[0].replace(/\.$/,"")+'.</span></span></button>';leg.appendChild(li)});
+function dash(i){
+  $("#dashCap").innerHTML="<b>"+D[i].n+". "+D[i].b+" → "+D[i].c+".</b> "+D[i].t;
+  hots.forEach(function(h){h.classList.toggle("on",+h.dataset.d===i)});
+  leg.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",+b.dataset.d===i)});
+}
+hots.forEach(function(h){h.addEventListener("click",function(){dash(+h.dataset.d)});h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();dash(+h.dataset.d)}})});
+leg.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){dash(+b.dataset.d)})});
+
+/* ---------- jodohkan ---------- */
+var mA=$("#mA"),mC=$("#mC"),sel=null,done=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mbuild(){
+  [].slice.call(mA.querySelectorAll("button")).concat([].slice.call(mC.querySelectorAll("button"))).forEach(function(b){b.remove()});
+  sel=null;done=0;$("#mfb").textContent="";
+  shuffle(D).forEach(function(d){var b=el("button","mb",d.b);b.type="button";b.dataset.c=d.c;b.addEventListener("click",function(){if(b.classList.contains("ok"))return;mA.querySelectorAll(".mb").forEach(function(x){x.classList.remove("sel","bad")});b.classList.add("sel");sel=b;$("#mfb").textContent="Sekarang pilih komponennya."});mA.appendChild(b)});
+  shuffle(D).forEach(function(d){var b=el("button","mb",d.c);b.type="button";b.dataset.c=d.c;b.addEventListener("click",function(){
+    if(b.classList.contains("ok"))return;if(!sel){$("#mfb").textContent="Pilih dulu satu analogi di kiri.";return}
+    if(sel.dataset.c===b.dataset.c){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");sel=null;done++;
+      $("#mfb").textContent=done===4?"Bagus! Keempat pasangan sudah tepat. Analogi ini membantu mengingat peran tiap komponen.":"Tepat. Lanjutkan."}
+    else{b.classList.add("bad");setTimeout(function(){b.classList.remove("bad")},400);$("#mfb").textContent="Belum tepat. Coba komponen lain."}
+  });mC.appendChild(b)});
+}
+$("#mreset").addEventListener("click",mbuild);mbuild();
+
+/* ---------- siklus: buka di peta ---------- */
+document.querySelectorAll(".open").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.n,false);$("#peta").scrollIntoView({behavior:"smooth"})})});
+
+/* ---------- mitos ---------- */
+var MY=[
+ ["Pendidik yang baik tidak pernah lelah atau kesal.","Semua pendidik bisa lelah. Regulasi diri berarti menyadari emosi lebih awal lalu memilih respons, bukan menekannya."],
+ ["Murid yang terlambat atau berponsel pasti tidak menghargai pendidik.","Keterlambatan sering berakar pada kelelahan sepulang kerja atau beban hidup. Pahami dulu sebelum menanggapi."],
+ ["Cukup menahan diri, tidak perlu istirahat.","Energi mental dapat menipis. Jeda terjadwal, tidur cukup, dan berbagi cerita dengan sejawat membantu pemulihan."]];
+var myth=$("#myth");
+MY.forEach(function(m,i){var c=el("article","mc");c.innerHTML='<div class="m"><b>Mitos</b>“'+m[0]+'”</div><div class="f" id="f'+i+'" hidden><b>Fakta</b>'+m[1]+'</div><button type="button" aria-expanded="false" aria-controls="f'+i+'">Lihat faktanya</button>';
+  var btn=c.querySelector("button"),f=c.querySelector(".f");btn.addEventListener("click",function(){var o=f.hidden;f.hidden=!o;btn.setAttribute("aria-expanded",String(o));btn.textContent=o?"Sembunyikan fakta":"Lihat faktanya"});myth.appendChild(c)});
+
+/* ---------- langkah ---------- */
+var ST=[
+ ["Jeda","Berhenti sejenak dan tarik napas sebelum bereaksi. Tujuannya memberi ruang untuk memilih respons.","“Saya ambil napas sebentar dulu.”"],
+ ["Pahami","Amati dan tanyakan dengan empati apa yang melatarbelakangi perilaku murid.","“Bisa ceritakan apa yang membuat ini terasa sulit?”"],
+ ["Tanggapi","Sapa dengan hangat tanpa menegur di depan kelas, lalu sesuaikan tempo atau kegiatan.","“Terima kasih sudah hadir. Kita mulai dari yang ringan dulu.”"],
+ ["Sepakati","Ajak murid menyepakati aturan belajar yang realistis bagi orang dewasa yang bekerja.","“Bagaimana kalau kita sepakati cara belajar yang cocok dengan jam kerja Bapak/Ibu?”"],
+ ["Antisipasi","Sejak awal, sepakati aturan belajar dan buka sesi dengan kegiatan ringan yang dekat dengan pengalaman murid.","“Di pertemuan pertama, mari kita buat kesepakatan belajar bersama.”"]];
+var tabs=$("#tabs"),tp=$("#tp");
+ST.forEach(function(s,i){var b=el("button","",(i+1)+". "+s[0]);b.type="button";b.setAttribute("role","tab");b.id="tab"+i;b.addEventListener("click",function(){step(i)});
+  b.addEventListener("keydown",function(e){if(e.key==="ArrowRight")step((i+1)%5,true);if(e.key==="ArrowLeft")step((i+4)%5,true)});tabs.appendChild(b)});
+function step(i,focus){
+  tabs.querySelectorAll("button").forEach(function(b,j){b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1});
+  tp.setAttribute("aria-labelledby","tab"+i);
+  tp.innerHTML="<h3>"+(i+1)+". "+ST[i][0]+"</h3><p>"+ST[i][1]+"</p><div class=\"say\">"+ST[i][2]+"</div><p style=\"color:var(--muted);font-size:15px;margin:0\">Contoh kalimat hanya ilustrasi. Sesuaikan dengan konteks kelas Anda.</p>";
+  if(focus)tabs.children[i].focus();
+}
+step(0);
+
+/* ---------- kasus ---------- */
+var CS=[
+ ["Paket C","Ibu Marinah","Kelas sepi, murid terlambat, ponsel, keluhan materi.","Lelah sepulang kerja; materi terasa terlalu sulit.","Jeda napas, mengingat tujuan, mengamati secara objektif, memulai dari yang ringan.","Murid merasa disambut, bukan dihakimi."],
+ ["Paket B","Pak Rian dan Riki","Riki tegang saat ada candaan; menyenggol kursi dan menunduk.","Trauma perundungan di sekolah formal.","Menahan diri, merendahkan posisi tubuh, bicara pelan, menawarkan jeda keluar kelas sejenak.","Rasa aman dan martabat murid terjaga."],
+ ["Paket C malam","Mas Dimas","Murid berdebat, mengantuk, dan bertanya hal yang sama tiga kali.","Lelah kerja shift; pendidik sendiri lelah setelah tugas administrasi.","Meminta maaf, jeda 5 menit, berkoordinasi dengan pamong.","Relasi pulih dan murid melihat contoh regulasi diri."]];
+var cases=$("#cases");
+CS.forEach(function(c){var a=el("article","case");a.innerHTML='<span class="lvl">'+c[0]+'</span><h3>'+c[1]+'</h3><dl><div><dt>Pemicu yang tampak</dt><dd>'+c[2]+'</dd></div><div><dt>Di balik perilaku</dt><dd>'+c[3]+'</dd></div><div><dt>Respons pendidik</dt><dd>'+c[4]+'</dd></div><div><dt>Dampak</dt><dd>'+c[5]+'</dd></div></dl>';cases.appendChild(a)});
+
+/* ---------- tata letak responsif ---------- */
+var raf=0;function relayout(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){place();draw()})}
+window.addEventListener("resize",relayout);
+if(window.matchMedia){var mq=window.matchMedia("(min-width:1040px)");(mq.addEventListener?mq.addEventListener("change",relayout):mq.addListener(relayout))}
+draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+window.addEventListener("load",draw);
+})();
+</script>
+</body>
+</html>
